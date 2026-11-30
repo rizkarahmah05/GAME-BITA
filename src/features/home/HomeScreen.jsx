@@ -25,14 +25,14 @@ export default function HomeScreen() {
         <p className="live__status"><span className="live__dot" />{liveActivity.status}</p>
         <h2 className="live__title">{liveActivity.title}<br />{liveActivity.subtitle}</h2>
         <p className="live__detail">{liveActivity.detail}</p>
-        <button type="button" className="live__btn" onClick={() => navigate('/room')}>
+        <button type="button" className="live__btn" onClick={() => navigate('/arena')}>
           <span>Gabung sekarang</span>
           <span className="live__arrow"><ArrowRight /></span>
         </button>
       </section>
 
       {/* Punya kode room → */}
-      <Link to="/room" className="roomcard">
+      <Link to="/arena" className="roomcard">
         <span className="roomcard__icon"><QrIcon /></span>
         <span className="roomcard__text">
           <strong>Punya kode room?</strong>

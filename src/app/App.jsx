@@ -4,7 +4,7 @@ import SplashScreen from '../features/splash/SplashScreen.jsx';
 import LoginScreen from '../features/auth/LoginScreen.jsx';
 import AppLayout from './AppLayout.jsx';
 import HomeScreen from '../features/home/HomeScreen.jsx';
-import RoomPage from '../features/room/RoomPage.jsx';
+import ArenaEntryPage from '../features/arena/ArenaEntryPage.jsx';
 import Practice from '../pages/Practice/Practice.jsx';
 import Leaderboard from '../pages/Leaderboard/Leaderboard.jsx';
 import Profile from '../pages/Profile/Profile.jsx';
@@ -56,8 +56,8 @@ export default function App() {
             }} />}
             />
           </Route>
-          {/* Layar penuh tanpa navigasi bawah */}
-          <Route path="/room" element={<RoomPage />} />
+          <Route path="/arena" element={<ArenaEntryPage student={student} />} />
+          <Route path="/room" element={<Navigate to="/arena" replace />} />
           {/* Slot integrasi game: Dewi (game-1) & Alfi (game-2). Lihat docs/INTEGRASI.md */}
           <Route path="/game/:id" element={<GamePlaceholder />} />
           <Route path="*" element={<Navigate to="/" replace />} />

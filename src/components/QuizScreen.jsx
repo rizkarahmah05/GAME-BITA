@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { QUESTIONS } from "../data/questions.js";
 import { LETTERS, TILE_COLORS, TIME_LIMIT } from "../data/game.js";
 import { calcPoints } from "../utils/scoring.js";
-import { play } from "../utils/sound.js";
+import { play } from "../services/sound.js";
 
 export default function QuizScreen({ name, room, st, setSt, claim, go }) {
   const { i, score, sel, t0 } = st;

@@ -3,7 +3,7 @@ import { QUESTIONS } from "../data/questions.js";
 import { LETTERS } from "../data/game.js";
 import { buildBoard, rankOf } from "../utils/scoring.js";
 import { load } from "../utils/storage.js";
-import { play } from "../utils/sound.js";
+import { play } from "../services/sound.js";
 
 export default function ResultScreen({ name, st, setSt, go, onRestart, onExit, onFinish }) {
   const { i, sel, gain, secs, score } = st;

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { validateRoomCode } from "../services/roomService.js";
 
 const fmt = (v) => {
   const d = v.replace(/\D/g, "").slice(0, 6);
@@ -12,10 +13,12 @@ export default function JoinScreen({ defaultName, onEnter, onGrid }) {
   const [scanning, setScanning] = useState(false);
 
   const submit = () => {
-    const d = code.replace(/\D/g, "");
-    if (!d) return setErr("Kode room belum diisi.");
-    if (d.length < 6) return setErr("Kode room harus 6 digit.");
-    onEnter(d, nick.trim());
+    const result = validateRoomCode(code);
+    if (!result.ok) {
+      setErr(result.message);
+      return;
+    }
+    onEnter(result.code, nick.trim());
   };
   // Simulasi pemindaian QR (tanpa kamera): mengisi kode contoh
   const scan = () => {
