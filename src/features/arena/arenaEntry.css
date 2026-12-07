@@ -36,6 +36,26 @@
   padding: 28px 22px calc(24px + var(--safe-bottom, 0px));
 }
 
+.arena-page .join .arena-home {
+  display: flex;
+  min-height: 40px;
+  align-items: center;
+  align-self: flex-start;
+  gap: 7px;
+  margin: -8px 0 2px;
+  padding: 8px 10px;
+  border: 1px solid #30306e;
+  border-radius: 12px;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.arena-page .join .arena-home svg {
+  width: 18px;
+  height: 18px;
+}
+
 .arena-page .logo {
   width: 56px;
   height: 56px;

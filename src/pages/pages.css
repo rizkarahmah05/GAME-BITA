@@ -8,11 +8,38 @@
 .room-back { width: 44px; height: 44px; border-radius: 50%; background: #fff; box-shadow: var(--shadow-card); display: grid; place-items: center; margin-bottom: 8px; }
 .room-back svg { width: 22px; height: 22px; }
 
-.pcard { background: #fff; border-radius: var(--radius-md); padding: 16px; box-shadow: var(--shadow-card); display: flex; flex-direction: column; gap: 4px; }
-.pcard h2 { font-size: 17px; }
-.pcard p { font-size: 13px; color: var(--bita-muted); }
-.pcard__status { color: var(--bita-orange) !important; font-weight: 700; }
-.pcard__btn { margin-top: 10px; background: var(--bita-blue); color: #fff; text-decoration: none; text-align: center; font-weight: 800; border-radius: 14px; padding: 13px; }
+.practice { gap: 14px; }
+.practice__header { display: flex; flex-direction: column; gap: 4px; }
+.practice__header h1 { font-size: 22px; }
+.practice__header .page__lead { font-size: 12px; line-height: 1.4; }
+.practice__filters { display: flex; gap: 8px; overflow-x: auto; margin-right: -16px; padding: 1px 16px 3px 0; scrollbar-width: none; }
+.practice__filters::-webkit-scrollbar { display: none; }
+.practice__filter { flex: 0 0 auto; min-height: 36px; padding: 0 13px; border: 1px solid var(--bita-border); border-radius: 999px; background: #fff; color: var(--bita-ink); font-size: 12px; }
+.practice__filter.is-active { border-color: var(--bita-ink); background: var(--bita-ink); color: #fff; }
+.practice__resume { display: flex; flex-direction: column; gap: 9px; padding: 15px; border-radius: 20px; background: #315fe8; color: #fff; }
+.practice__resume-label { font-size: 11px; }
+.practice__resume-title { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.practice__resume-title h2 { font-size: 16px; line-height: 1.3; }
+.practice__progress { display: flex; align-items: center; gap: 9px; }
+.practice__progress strong { flex: none; font-size: 11px; }
+.practice__progress-track { height: 5px; flex: 1; overflow: hidden; border-radius: 99px; background: rgba(255, 255, 255, 0.28); }
+.practice__progress-track span { display: block; height: 100%; border-radius: inherit; background: #fff; }
+.practice__resume-button { display: grid; min-height: 42px; place-items: center; border-radius: 12px; background: #fff; color: var(--bita-blue); font-size: 12px; font-weight: 700; text-decoration: none; }
+.practice__list { display: flex; flex-direction: column; gap: 10px; }
+.practice__list > h2 { font-size: 14px; }
+.practice__cards { display: flex; flex-direction: column; gap: 10px; }
+.practice__card { display: flex; min-height: 62px; align-items: center; gap: 10px; padding: 10px; border-radius: 16px; background: #fff; color: inherit; text-decoration: none; }
+.practice__card-info { display: flex; min-width: 0; flex: 1; flex-direction: column; gap: 3px; }
+.practice__card-info strong { font-size: 12px; line-height: 1.3; }
+.practice__card-info small { color: var(--bita-muted); font-size: 10px; line-height: 1.3; }
+.practice__badge { display: grid; width: 40px; height: 42px; flex: none; place-items: center; border-radius: 12px; font-size: 10px; font-weight: 800; }
+.practice__badge--orange { background: var(--bita-orange-soft); color: #b94b0d; }
+.practice__badge--blue { background: var(--bita-blue-soft); color: var(--bita-blue); }
+.practice__badge--teal { background: var(--bita-teal-soft); color: var(--bita-teal-dark); }
+.practice__status { flex: none; padding: 5px 9px; border-radius: 999px; background: var(--bita-blue-soft); color: var(--bita-blue); font-size: 10px; }
+.practice__status--in-progress { background: var(--bita-orange-soft); color: #a63e0b; }
+.practice__status--complete { background: var(--bita-teal-soft); color: var(--bita-teal-dark); }
+.practice__status--resume { background: rgba(255, 255, 255, 0.18); color: #fff; }
 
 .prof { display: flex; flex-direction: column; align-items: center; gap: 4px; margin: 8px 0 12px; }
 .prof__avatar { width: 84px; height: 84px; border-radius: 26px; background: var(--bita-teal); color: #fff; font-size: 34px; font-weight: 800; display: grid; place-items: center; }

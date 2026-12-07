@@ -9,6 +9,7 @@ import Practice from '../pages/Practice/Practice.jsx';
 import Leaderboard from '../pages/Leaderboard/Leaderboard.jsx';
 import Profile from '../pages/Profile/Profile.jsx';
 import GamePlaceholder from '../pages/Game/GamePlaceholder.jsx';
+import PracticeQuiz from '../pages/Practice/PracticeQuiz.jsx';
 
 export default function App() {
   const [splashDone, setSplashDone] = useState(false);
@@ -57,6 +58,7 @@ export default function App() {
             />
           </Route>
           <Route path="/arena" element={<ArenaEntryPage student={student} />} />
+          <Route path="/latihan/:id" element={<PracticeQuiz />} />
           <Route path="/room" element={<Navigate to="/arena" replace />} />
           {/* Slot integrasi game: Dewi (game-1) & Alfi (game-2). Lihat docs/INTEGRASI.md */}
           <Route path="/game/:id" element={<GamePlaceholder />} />

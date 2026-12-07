@@ -42,11 +42,4 @@
 .home__section h2 { font-size: 17px; font-weight: 800; }
 .home__section a { color: var(--bita-blue); font-weight: 700; font-size: 14px; text-decoration: none; padding: 6px 0 6px 12px; }
 
-.game { display: flex; align-items: center; gap: 12px; background: #fff; border-radius: var(--radius-md); padding: 12px; margin-bottom: 12px; box-shadow: var(--shadow-card); }
-.game__badge { width: 56px; height: 56px; border-radius: 14px; display: grid; place-items: center; font-weight: 800; font-size: 13px; flex: none; text-align: center; line-height: 1.1; }
-.tone-soft-orange { background: var(--bita-orange-soft); color: #9a3a0a; }
-.tone-soft-teal { background: var(--bita-teal-soft); color: var(--bita-teal-dark); }
-.game__info { flex: 1; min-width: 0; }
-.game__info h3 { font-size: 15px; font-weight: 700; }
-.game__info p { font-size: 12px; color: var(--bita-muted); margin-top: 3px; }
-.game__play { background: var(--bita-teal); color: #05302b; font-weight: 800; border-radius: 12px; padding: 12px 20px; text-decoration: none; min-height: 44px; display: grid; place-items: center; }
+.home__practice-cards { gap: 8px; }

@@ -47,7 +47,7 @@ export default function ArenaEntryPage({ student }) {
 
   let content;
   if (screen === 'join') {
-    content = <JoinScreen defaultName={name} onEnter={enter} onGrid={() => setScreen('grid')} />;
+    content = <JoinScreen defaultName={name} onEnter={enter} onGrid={() => setScreen('grid')} onHome={() => navigate('/')} />;
   } else if (screen === 'quiz') {
     content = <QuizScreen key={quiz.i} name={name} room={room} st={quiz} setSt={setQuiz} claim={claim} go={setScreen} />;
   } else if (screen === 'hasil') {

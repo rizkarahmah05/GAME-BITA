@@ -1,12 +1,20 @@
 import { Link, useNavigate, useOutletContext } from 'react-router-dom';
 import SoundToggle from '../../components/SoundToggle.jsx';
 import { ArrowRight, QrIcon } from '../../components/Icons.jsx';
-import { liveActivity, stats, games } from '../../data/mockData.js';
+import { liveActivity, stats } from '../../data/mockData.js';
+import {
+  getAnsweredQuestions,
+  getExerciseStatus,
+  PRACTICE_EXERCISES,
+  PRACTICE_QUESTION_COUNT,
+} from '../../data/practiceExercises.js';
+import { getPracticeProgress } from '../../utils/practiceProgress.js';
 import './home.css';
 
 export default function HomeScreen() {
   const navigate = useNavigate();
   const { student } = useOutletContext();
+  const progress = getPracticeProgress();
 
   return (
     <div className="home">
@@ -62,16 +70,26 @@ export default function HomeScreen() {
           <h2>Latihan mandiri</h2>
           <Link to="/latihan">Semua</Link>
         </div>
-        {games.map((g) => (
-          <article key={g.id} className="game">
-            <span className={`game__badge tone-soft-${g.tone}`}>{g.tag}</span>
-            <div className="game__info">
-              <h3>{g.title}</h3>
-              <p>{g.desc}</p>
-            </div>
-            <Link to={`/game/${g.id}`} className="game__play" aria-label={`Main ${g.title}`}>Main</Link>
-          </article>
-        ))}
+        <div className="practice__cards home__practice-cards">
+          {PRACTICE_EXERCISES.slice(0, 3).map((exercise) => {
+            const status = getExerciseStatus(getAnsweredQuestions(progress, exercise.id));
+            return (
+              <Link
+                key={exercise.id}
+                to={`/latihan/${exercise.id}`}
+                className="practice__card"
+                aria-label={`${exercise.title}, ${status.label}, ${PRACTICE_QUESTION_COUNT} soal`}
+              >
+                <span className={`practice__badge practice__badge--${exercise.tone}`}>{exercise.tag}</span>
+                <span className="practice__card-info">
+                  <strong>{exercise.title}</strong>
+                  <small>{exercise.category} · {PRACTICE_QUESTION_COUNT} soal</small>
+                </span>
+                <span className={`practice__status practice__status--${status.className}`}>{status.label}</span>
+              </Link>
+            );
+          })}
+        </div>
       </section>
     </div>
   );

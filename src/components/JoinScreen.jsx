@@ -1,12 +1,13 @@
 import { useState } from "react";
 import { validateRoomCode } from "../services/roomService.js";
+import { ArrowLeft } from "./Icons.jsx";
 
 const fmt = (v) => {
   const d = v.replace(/\D/g, "").slice(0, 6);
   return d.length > 3 ? d.slice(0, 3) + " " + d.slice(3) : d;
 };
 
-export default function JoinScreen({ defaultName, onEnter, onGrid }) {
+export default function JoinScreen({ defaultName, onEnter, onGrid, onHome }) {
   const [code, setCode] = useState("");
   const [nick, setNick] = useState("");
   const [err, setErr] = useState("");
@@ -28,6 +29,10 @@ export default function JoinScreen({ defaultName, onEnter, onGrid }) {
 
   return (
     <div className="screen dark join">
+      <button type="button" className="arena-home" onClick={onHome}>
+        <ArrowLeft />
+        Kembali ke beranda
+      </button>
       <div className="logo">A</div>
       <h2>ASALink Arena</h2>
       <p className="d">Masukkan kode yang tampil di smartboard kelas.</p>

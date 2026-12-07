@@ -13,9 +13,3 @@ export const stats = [
   { id: 'rank', label: 'Peringkat kelas', value: '#2', note: 'dari 32', pct: 90, tone: 'teal' },
   { id: 'akurasi', label: 'Akurasi', value: '78%', note: '4 hari beruntun', pct: 78, tone: 'blue' },
 ];
-
-// Nama, materi, dan aturan game diisi Dewi (Game 1) dan Alfi (Game 2).
-export const games = [
-  { id: 1, tag: 'Game 1', title: 'Game 1', desc: 'Detail materi diisi Dewi', owner: 'Dewi', tone: 'orange' },
-  { id: 2, tag: 'Game 2', title: 'Game 2', desc: 'Detail materi diisi Alfi', owner: 'Alfi', tone: 'teal' },
-];
