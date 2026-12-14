@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   getAnsweredQuestions,
@@ -8,14 +8,35 @@ import {
 } from '../../data/practiceExercises.js';
 import { getPracticeProgress } from '../../utils/practiceProgress.js';
 import '../pages.css';
+import { getPracticeQuizzes } from '../../services/dolanApi.js';
 
 const categories = ['Semua', 'Multimedia', 'Hardware Software', 'Algoritma'];
 
 export default function Practice() {
   const [activeCategory, setActiveCategory] = useState('Semua');
+  const [apiExercises, setApiExercises] = useState(null);
+  const [practiceError, setPracticeError] = useState('');
+  useEffect(() => {
+    getPracticeQuizzes()
+      .then(setApiExercises)
+      .catch((error) => setPracticeError(error.message));
+  }, []);
+  const exercises = apiExercises
+    ? apiExercises.map((exercise) => ({
+        id: String(exercise.id),
+        apiId: exercise.id,
+        tag: exercise.mapel?.slice(0, 2).toUpperCase() || 'API',
+        title: exercise.judul,
+        category: exercise.mapel || 'Umum',
+        tone: 'teal',
+        questionCount: exercise.jumlahSoal,
+        apiLinked: true,
+        score: exercise.skorTerakhir,
+      }))
+    : PRACTICE_EXERCISES;
   const visibleExercises = activeCategory === 'Semua'
-    ? PRACTICE_EXERCISES
-    : PRACTICE_EXERCISES.filter((exercise) => exercise.category === activeCategory);
+    ? exercises
+    : exercises.filter((exercise) => exercise.category === activeCategory);
   const progress = getPracticeProgress();
   const latestExercise = PRACTICE_EXERCISES.find((exercise) => {
     const answered = getAnsweredQuestions(progress, exercise.id);
@@ -30,6 +51,13 @@ export default function Practice() {
         <h1>Latihan</h1>
         <p className="page__lead">Belajar mandiri tanpa batas waktu. Nilainya tidak masuk rapor.</p>
       </header>
+
+      {apiExercises && (
+        <p className="practice__api-note">Daftar latihan diperbarui dari API DOLAN.</p>
+      )}
+      {practiceError && (
+        <p className="practice__api-note" role="alert">{practiceError}</p>
+      )}
 
       <div className="practice__filters" role="group" aria-label="Filter kategori latihan">
         {categories.map((category) => (
@@ -79,14 +107,14 @@ export default function Practice() {
             return (
               <Link
                 key={exercise.id}
-                to={`/latihan/${exercise.id}`}
+                to={exercise.apiLinked ? `/latihan/api/${exercise.apiId}` : `/latihan/${exercise.id}`}
                 className="practice__card"
-                aria-label={`${exercise.title}, ${status.label}, ${PRACTICE_QUESTION_COUNT} soal`}
+                aria-label={`${exercise.title}, ${status.label}, ${exercise.questionCount ?? PRACTICE_QUESTION_COUNT} soal`}
               >
                 <span className={`practice__badge practice__badge--${exercise.tone}`}>{exercise.tag}</span>
                 <span className="practice__card-info">
                   <strong>{exercise.title}</strong>
-                  <small>{exercise.category} · {PRACTICE_QUESTION_COUNT} soal · C1–C4</small>
+                  <small>{exercise.category} · {exercise.questionCount ?? PRACTICE_QUESTION_COUNT} soal · C1–C4</small>
                 </span>
                 <span className={`practice__status practice__status--${status.className}`}>{status.label}</span>
               </Link>

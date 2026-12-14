@@ -2,12 +2,22 @@ import { useState } from 'react';
 import './login.css';
 
 export default function LoginScreen({ onLogin }) {
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
+  const [kodeKelas, setKodeKelas] = useState('');
+  const [nis, setNis] = useState('');
+  const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault();
-    onLogin(email.trim().toLowerCase());
+    setError('');
+    setLoading(true);
+    try {
+      await onLogin({ kodeKelas: kodeKelas.trim().toUpperCase(), nis: nis.trim() });
+    } catch (loginError) {
+      setError(loginError.message);
+    } finally {
+      setLoading(false);
+    }
   }
 
   return (
@@ -19,35 +29,37 @@ export default function LoginScreen({ onLogin }) {
 
       <section className="login__card" aria-labelledby="login-title">
         <h1 id="login-title">Masuk ke BITA</h1>
-        <p className="login__intro">Gunakan akun email untuk melanjutkan belajar.</p>
+        <p className="login__intro">Gunakan kode kelas dan NIS dari akun siswa.</p>
 
         <form className="login__form" onSubmit={handleSubmit}>
-          <label htmlFor="student-email">Email</label>
+          <label htmlFor="student-class-code">Kode kelas</label>
           <input
-            id="student-email"
-            type="email"
-            autoComplete="email"
-            placeholder="nama@email.com"
-            value={email}
-            onChange={(event) => setEmail(event.target.value)}
+            id="student-class-code"
+            type="text"
+            placeholder="Contoh: KLS-7Q2"
+            value={kodeKelas}
+            onChange={(event) => setKodeKelas(event.target.value)}
             required
           />
 
-          <label htmlFor="student-password">Kata sandi</label>
+          <label htmlFor="student-nis">NIS</label>
           <input
-            id="student-password"
-            type="password"
-            autoComplete="current-password"
-            placeholder="Masukkan kata sandi"
-            value={password}
-            onChange={(event) => setPassword(event.target.value)}
+            id="student-nis"
+            type="text"
+            inputMode="numeric"
+            placeholder="Masukkan NIS"
+            value={nis}
+            onChange={(event) => setNis(event.target.value)}
             required
           />
 
-          <button type="submit">Masuk sebagai siswa</button>
+          {error && <p role="alert" className="login__error">{error}</p>}
+          <button type="submit" disabled={loading}>
+            {loading ? 'Menghubungkan...' : 'Masuk sebagai siswa'}
+          </button>
         </form>
 
-        <p className="login__notice">Mode demo: akun belum terhubung ke layanan autentikasi.</p>
+        <p className="login__notice">Terhubung ke API DOLAN pada localhost:3000.</p>
       </section>
     </main>
   );

@@ -10,6 +10,7 @@ import { claimCells } from '../../utils/grid.js';
 import { load, save } from '../../utils/storage.js';
 import { play, setMusicWanted } from '../../services/sound.js';
 import './arenaEntry.css';
+import { joinRoom } from '../../services/dolanApi.js';
 
 const freshQuiz = () => ({ i: 0, score: 0, sel: null, gain: 0, secs: 0, t0: Date.now(), hist: [] });
 
@@ -21,8 +22,14 @@ export default function ArenaEntryPage({ student }) {
   const [quiz, setQuiz] = useState(freshQuiz);
   const [cells, setCells] = useState(seedGrid);
 
-  const enter = (roomCode, nickname) => {
-    setRoom(roomCode);
+  const enter = async (roomCode, nickname) => {
+    try {
+      await joinRoom(roomCode);
+      setRoom(roomCode);
+    } catch (error) {
+      window.alert(error.message);
+      return;
+    }
     if (nickname) {
       setName(nickname);
       save('bita_name', nickname);

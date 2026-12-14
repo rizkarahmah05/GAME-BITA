@@ -1,8 +1,9 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useOutletContext } from 'react-router-dom';
 import '../pages.css';
 import { getPracticeScoreSummary } from '../../utils/practiceProgress.js';
 import './leaderboard.css';
+import { getRanking } from '../../services/dolanApi.js';
 
 const STUDENT_RANKINGS = {
   week: [
@@ -48,15 +49,43 @@ export default function Leaderboard() {
   const { student } = useOutletContext();
   const [rankingType, setRankingType] = useState('students');
   const [period, setPeriod] = useState('week');
+  const [apiRankings, setApiRankings] = useState(null);
+  const [rankingError, setRankingError] = useState('');
+  useEffect(() => {
+    const apiPeriod = period === 'week' ? 'minggu' : 'bulan';
+    getRanking(apiPeriod)
+      .then((data) => {
+        setApiRankings(data);
+        setRankingError('');
+      })
+      .catch((error) => setRankingError(error.message));
+  }, [period]);
   const practiceSummary = getPracticeScoreSummary();
   const practiceScore = practiceSummary.score;
-  const studentRankings = [...STUDENT_RANKINGS[period]];
+  const studentRankings = apiRankings
+    ? apiRankings.siswa.map((entry) => ({
+        id: String(entry.id),
+        name: entry.nama,
+        initials: initialsFor(entry.nama),
+        score: entry.poin,
+        isUser: entry.saya,
+      }))
+    : [...STUDENT_RANKINGS[period]];
   if (practiceScore !== null) {
     studentRankings.push({ id: 'you', isUser: true, score: practiceScore });
   }
   studentRankings.sort((first, second) => second.score - first.score);
   const isStudentRanking = rankingType === 'students';
-  const rankings = isStudentRanking ? studentRankings : TEAM_RANKINGS[period];
+  const rankings = isStudentRanking
+    ? studentRankings
+    : apiRankings
+      ? apiRankings.tim.map((entry) => ({
+          id: entry.tim,
+          name: `Tim ${entry.tim}`,
+          initials: entry.tim,
+          points: entry.poin,
+        }))
+      : TEAM_RANKINGS[period];
   const podium = [rankings[1], rankings[0], rankings[2]];
   const userRank = isStudentRanking ? rankings.findIndex((entry) => entry.isUser) + 1 : 0;
   const currentUser = isStudentRanking ? rankings.find((entry) => entry.isUser) : null;
@@ -159,9 +188,12 @@ export default function Leaderboard() {
           </aside>
         )
       ) : (
-        <p className="leaderboard__demo">Peringkat tim ini menggunakan data contoh.</p>
+        <p className="leaderboard__demo">
+          {apiRankings ? 'Peringkat tim diambil dari API DOLAN.' : 'Peringkat tim belum tersedia dari API.'}
+        </p>
       )}
 
+      {rankingError && <p className="leaderboard__note" role="alert">{rankingError}</p>}
       <p className="leaderboard__note">
         Nilai siswa dihitung dari latihan yang selesai. Nilai siswa lain dan peringkat tim menggunakan data contoh.
       </p>
