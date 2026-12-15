@@ -10,6 +10,8 @@ import Leaderboard from '../pages/Leaderboard/Leaderboard.jsx';
 import Profile from '../pages/Profile/Profile.jsx';
 import GamePlaceholder from '../pages/Game/GamePlaceholder.jsx';
 import PracticeQuiz from '../pages/Practice/PracticeQuiz.jsx';
+import ApiPractice from '../pages/Practice/ApiPractice.jsx';
+import { loginStudent } from '../services/dolanApi.js';
 
 export default function App() {
   const [splashDone, setSplashDone] = useState(false);
@@ -29,9 +31,16 @@ export default function App() {
   if (!student) {
     return (
       <div className="app-shell">
-        <LoginScreen onLogin={(email) => {
-          const name = email.split('@')[0].replace(/[._-]+/g, ' ').replace(/\b\w/g, (letter) => letter.toUpperCase());
-          const profile = { name, email, grade: '8', school: 'SMP Nurul Huda' };
+        <LoginScreen onLogin={async ({ kodeKelas, nis }) => {
+          const data = await loginStudent(kodeKelas, nis);
+          localStorage.setItem('dolan-token', data.token);
+          const profile = {
+            id: data.siswa.id,
+            name: data.siswa.nama,
+            grade: data.siswa.kelas,
+            school: data.siswa.kelas,
+            team: data.siswa.tim,
+          };
           window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}#/`);
           localStorage.setItem('bita-student', JSON.stringify(profile));
           setStudent(profile);
@@ -53,12 +62,14 @@ export default function App() {
               setStudent(profile);
             }} onLogout={() => {
               localStorage.removeItem('bita-student');
+              localStorage.removeItem('dolan-token');
               setStudent(null);
             }} />}
             />
           </Route>
           <Route path="/arena" element={<ArenaEntryPage student={student} />} />
           <Route path="/latihan/:id" element={<PracticeQuiz />} />
+          <Route path="/latihan/api/:id" element={<ApiPractice />} />
           <Route path="/room" element={<Navigate to="/arena" replace />} />
           {/* Slot integrasi game: Dewi (game-1) & Alfi (game-2). Lihat docs/INTEGRASI.md */}
           <Route path="/game/:id" element={<GamePlaceholder />} />

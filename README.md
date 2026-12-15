@@ -96,9 +96,9 @@ Di `src/data/game.js`, ubah `TIME_LIMIT`, `BASE_POINTS`, `BONUS_POINTS`, daftar 
 
 ## Batasan versi demo
 
-- Login belum terhubung ke layanan autentikasi; kata sandi tidak diverifikasi oleh server.
-- Kode room di ASALink Arena hanya divalidasi secara lokal. Kuis berjalan dengan data lokal dan belum bergabung ke room/server sungguhan.
+- Login siswa terhubung ke API DOLAN menggunakan kode kelas dan NIS.
+- Kode room ASALink Arena divalidasi melalui API, tetapi tampilan kuis Arena tetap menggunakan bank soal lokal.
 - Tombol pindai QR hanya mengisi kode contoh; kamera belum digunakan.
-- Statistik, aktivitas beranda, lawan, dan papan skor berisi data contoh.
-- Peringkat dan slot game belum terhubung ke backend atau game final. Kontrak integrasi game tersedia di `docs/INTEGRASI.md`.
+- Latihan dan peringkat dapat mengambil data dari API DOLAN.
+- Slot game belum terhubung ke game final. Kontrak integrasi game tersedia di `docs/INTEGRASI.md`.
 - Audio dibuat menggunakan Web Audio API, bukan berkas audio.

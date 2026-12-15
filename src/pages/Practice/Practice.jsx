@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   getAnsweredQuestions,
@@ -8,11 +8,19 @@ import {
 } from '../../data/practiceExercises.js';
 import { getPracticeProgress } from '../../utils/practiceProgress.js';
 import '../pages.css';
+import { getPracticeQuizzes } from '../../services/dolanApi.js';
 
 const categories = ['Semua', 'Multimedia', 'Hardware Software', 'Algoritma'];
 
 export default function Practice() {
   const [activeCategory, setActiveCategory] = useState('Semua');
+  const [apiExercises, setApiExercises] = useState(null);
+  const [practiceError, setPracticeError] = useState('');
+  useEffect(() => {
+    getPracticeQuizzes()
+      .then(setApiExercises)
+      .catch((error) => setPracticeError(error.message));
+  }, []);
   const visibleExercises = activeCategory === 'Semua'
     ? PRACTICE_EXERCISES
     : PRACTICE_EXERCISES.filter((exercise) => exercise.category === activeCategory);
@@ -30,6 +38,12 @@ export default function Practice() {
         <h1>Latihan</h1>
         <p className="page__lead">Belajar mandiri tanpa batas waktu. Nilainya tidak masuk rapor.</p>
       </header>
+
+      {practiceError && (
+        <p className="practice__api-note" role="alert">
+          Kuis API DOLAN tidak dapat dimuat: {practiceError} Latihan BITA tetap tersedia.
+        </p>
+      )}
 
       <div className="practice__filters" role="group" aria-label="Filter kategori latihan">
         {categories.map((category) => (
@@ -94,6 +108,33 @@ export default function Practice() {
           })}
         </div>
       </section>
+
+      {apiExercises?.length > 0 && (
+        <section className="practice__list" aria-label="Latihan dari API DOLAN">
+          <h2>Latihan lainnya</h2>
+          <div className="practice__cards">
+            {apiExercises.map((exercise) => (
+              <Link
+                key={exercise.id}
+                to={`/latihan/api/${exercise.id}`}
+                className="practice__card"
+                aria-label={`${exercise.judul}, ${exercise.jumlahSoal} soal dari API DOLAN`}
+              >
+                <span className="practice__badge practice__badge--teal">
+                  {exercise.mapel?.slice(0, 2).toUpperCase() || 'API'}
+                </span>
+                <span className="practice__card-info">
+                  <strong>{exercise.judul}</strong>
+                  <small>{exercise.mapel} · {exercise.jumlahSoal} soal · API DOLAN</small>
+                </span>
+                {exercise.skorTerakhir !== null && (
+                  <span className="practice__status">Nilai {exercise.skorTerakhir}%</span>
+                )}
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
     </div>
   );
 }
